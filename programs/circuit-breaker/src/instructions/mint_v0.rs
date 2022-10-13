@@ -14,8 +14,9 @@ pub struct MintV0<'info> {
   pub mint: Account<'info, Mint>,
   #[account(mut)]
   pub to: Account<'info, TokenAccount>,
-  pub mint_authority: Account<'info, TokenAccount>,
+  pub mint_authority: Signer<'info>,
   #[account(
+    mut,
     has_one = mint_authority,
     seeds = ["mint_windowed_breaker".as_bytes(), mint.key().as_ref()],
     bump = circuit_breaker.bump_seed
@@ -31,9 +32,10 @@ pub fn handler(ctx: Context<MintV0>, args: MintArgsV0) -> Result<()> {
   circuit_breaker.last_window = enforce_window(
     &circuit_breaker.config,
     &circuit_breaker.last_window,
+    args.amount,
     ctx.accounts.mint.supply,
     ctx.accounts.clock.unix_timestamp,
-  )?; 
+  )?;
   
   mint_to(
     CpiContext::new_with_signer(
