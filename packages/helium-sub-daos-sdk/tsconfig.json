@@ -11,6 +11,9 @@
       "path": "../circuit-breaker-sdk"
     },
     {
+      "path": "../treasury-management-sdk"
+    },
+    {
       "path": "./tsconfig.cjs.json"
     },
     {
