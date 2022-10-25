@@ -1,3 +1,4 @@
+/// TODO: Anchor doesn't include things in the IDL unless they're in your crate. This sucks.
 use anchor_lang::prelude::*;
 use circuit_breaker::{
   ThresholdType as CBThresholdType, WindowedCircuitBreakerConfigV0 as WindowConfig,
@@ -40,14 +41,5 @@ impl From<WindowedCircuitBreakerConfigV0> for WindowConfig {
       threshold_type: config.threshold_type.into(),
       threshold: config.threshold,
     }
-  }
-}
-
-#[derive(Clone)]
-pub struct CircuitBreaker;
-
-impl anchor_lang::Id for CircuitBreaker {
-  fn id() -> Pubkey {
-    circuit_breaker::ID
   }
 }
