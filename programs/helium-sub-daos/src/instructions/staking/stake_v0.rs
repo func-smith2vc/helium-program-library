@@ -91,13 +91,14 @@ pub fn handler(ctx: Context<StakeV0>, args: StakeArgsV0) -> Result<()> {
 
     let ratio = args.vehnt_amount.checked_div(available_vehnt).unwrap();
     let underlying_hnt = ratio.checked_mul(d_entry.amount_deposited_native).unwrap();
+    let position_fall_rate = ratio.checked_mul(fall_rate).unwrap();
 
     ctx.accounts.stake_position.set_inner(StakePosition {
       hnt_amount: underlying_hnt,
       deposit_entry_idx: args.deposit_entry_idx,
       sub_dao: ctx.accounts.sub_dao.key(),
       last_claimed_epoch: curr_epoch,
-      fall_rate,
+      fall_rate: position_fall_rate,
       purged: false,
     });
     // TODO add stakeposition to staker
