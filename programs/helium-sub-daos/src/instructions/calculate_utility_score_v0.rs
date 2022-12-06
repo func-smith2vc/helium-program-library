@@ -63,7 +63,7 @@ pub fn handler(
 
   // Calculate utility score
   // utility score = V * D * A
-  // V = max(1, veHNT_dnp). Not implemented yet
+  // V = max(1, veHNT_dnp).
   // D = max(1, sqrt(DCs burned in USD)). 1 DC = $0.00001.
   // A = max(1, fourth_root(Total active device count * device activation fee)).
   let epoch_info = &mut ctx.accounts.sub_dao_epoch_info;
