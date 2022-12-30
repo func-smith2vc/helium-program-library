@@ -20,7 +20,7 @@ pub struct DelegateDataCreditsArgsV0 {
 #[instruction(args: DelegateDataCreditsArgsV0)]
 pub struct DelegateDataCreditsV0<'info> {
   #[account(
-    init, // prevents from reinit attack
+    init_if_needed,
     payer = payer,
     space = 60 + std::mem::size_of::<DataCreditsV0>(),
     seeds = [
