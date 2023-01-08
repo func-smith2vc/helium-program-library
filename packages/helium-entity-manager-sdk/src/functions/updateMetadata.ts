@@ -1,8 +1,7 @@
 import { HeliumEntityManager } from "@helium/idls/lib/types/helium_entity_manager";
-import { Asset, getAsset, getAssetProof, AssetProof } from "@helium/spl-utils";
-import { BN, Idl, Program } from "@project-serum/anchor";
+import { Asset, AssetProof, getAsset, getAssetProof } from "@helium/spl-utils";
+import { BN, Program } from "@project-serum/anchor";
 import { PublicKey } from "@solana/web3.js";
-import Address from "@helium/address"
 import { iotInfoKey } from "../pdas";
 
 export async function updateMetadata({
@@ -61,7 +60,7 @@ export async function updateMetadata({
       // hotspot: assetId,
       rewardableEntityConfig,
       hotspotOwner: owner,
-      info,
+      iotInfo: info,
       merkleTree: treeId,
     })
     .remainingAccounts(
