@@ -46,14 +46,17 @@ pub struct GenesisIssueHotspotV0<'info> {
     has_one = collection,
     has_one = merkle_tree
   )]
-  pub hotspot_config: Box<Account<'info, HotspotConfigV0>>,
+  pub maker: Box<Account<'info, MakerV0>>,
+  /// CHECK: We trust the lazy signer, don't need to verify this account, it's just used in the seeds of iot info.
+  /// Not passing it as an arg because lookup table will compress this to 1 byte.
+  pub rewardable_entity_config: UncheckedAccount<'info>,
   #[account(
     init,
     payer = lazy_signer,
     space = 8 + 60 + std::mem::size_of::<IotHotspotInfoV0>(),
     seeds = [
       "iot_info".as_bytes(),
-      hotspot_config.key().as_ref(),
+      rewardable_entity_config.key().as_ref(),
       &hash(args.hotspot_key.as_bytes()).to_bytes()
     ],
     bump
@@ -92,11 +95,11 @@ impl<'info> GenesisIssueHotspotV0<'info> {
       leaf_owner: self.recipient.to_account_info(),
       merkle_tree: self.merkle_tree.to_account_info(),
       payer: self.lazy_signer.to_account_info(),
-      tree_delegate: self.hotspot_config.to_account_info(),
+      tree_delegate: self.maker.to_account_info(),
       log_wrapper: self.log_wrapper.to_account_info(),
       compression_program: self.compression_program.to_account_info(),
       system_program: self.system_program.to_account_info(),
-      collection_authority: self.hotspot_config.to_account_info(),
+      collection_authority: self.maker.to_account_info(),
       collection_authority_record_pda: self.bubblegum_program.to_account_info(),
       collection_mint: self.collection.to_account_info(),
       collection_metadata: self.collection_metadata.to_account_info(),
@@ -118,11 +121,10 @@ pub fn handler(ctx: Context<GenesisIssueHotspotV0>, args: GenesisIssueHotspotArg
     .parse()
     .map_err(|_| error!(ErrorCode::InvalidEccCompact))?;
 
-  let hotspot_config_seeds: &[&[&[u8]]] = &[&[
-    b"hotspot_config",
-    ctx.accounts.hotspot_config.sub_dao.as_ref(),
-    ctx.accounts.hotspot_config.symbol.as_bytes(),
-    &[ctx.accounts.hotspot_config.bump_seed],
+  let maker_seeds: &[&[&[u8]]] = &[&[
+    b"maker",
+    ctx.accounts.maker.name.as_bytes(),
+    &[ctx.accounts.maker.bump_seed],
   ]];
 
   let name = animal_name.to_string();
@@ -150,7 +152,7 @@ pub fn handler(ctx: Context<GenesisIssueHotspotV0>, args: GenesisIssueHotspotArg
     ctx
       .accounts
       .mint_to_collection_ctx()
-      .with_signer(hotspot_config_seeds),
+      .with_signer(maker_seeds),
     metadata,
   )?;
 
