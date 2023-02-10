@@ -2,7 +2,7 @@ use crate::{current_epoch, state::*};
 use anchor_lang::{prelude::*, solana_program::instruction::Instruction, InstructionData};
 use anchor_spl::token::{Mint, Token};
 use circuit_breaker::CircuitBreaker;
-use clockwork_sdk::{self, state::ThreadResponse, utils::PAYER_PUBKEY};
+use clockwork_sdk::{self, state::AutomationResponse, utils::PAYER_PUBKEY};
 use switchboard_v2::AggregatorAccountData;
 
 #[derive(Accounts)]
@@ -84,12 +84,12 @@ fn construct_next_ix(ctx: &Context<CalculateKickoffV0>, epoch: u64) -> Option<In
 }
 
 /// This instruction is responsible for deriving the calculate utility score ix
-pub fn handler(ctx: Context<CalculateKickoffV0>) -> Result<ThreadResponse> {
+pub fn handler(ctx: Context<CalculateKickoffV0>) -> Result<AutomationResponse> {
   let curr_ts = Clock::get()?.unix_timestamp;
   let epoch = current_epoch(curr_ts) - 1; // operate calculations on previous epoch
   let calculate_utility_ix = construct_next_ix(&ctx, epoch).unwrap();
-  Ok(ThreadResponse {
-    kickoff_instruction: None,
+  Ok(AutomationResponse {
     next_instruction: Some(calculate_utility_ix.into()),
+    trigger: None,
   })
 }
