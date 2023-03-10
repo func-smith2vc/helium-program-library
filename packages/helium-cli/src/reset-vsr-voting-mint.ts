@@ -2,7 +2,7 @@ import * as anchor from "@coral-xyz/anchor";
 import {
   daoKey,
   init as initDao,
-  subDaoKey
+  subDaoKey,
 } from "@helium/helium-sub-daos-sdk";
 import { init as initVsr } from "@helium/voter-stake-registry-sdk";
 import { PublicKey } from "@solana/web3.js";
@@ -11,7 +11,8 @@ import os from "os";
 import yargs from "yargs/yargs";
 import {
   getTimestampFromDays,
-  getUnixTimestamp, sendInstructionsOrSquads
+  getUnixTimestamp,
+  sendInstructionsOrSquads,
 } from "./utils";
 
 const { hideBin } = require("yargs/helpers");
@@ -58,7 +59,7 @@ const yarg = yargs(hideBin(process.argv)).options({
     type: "number",
     describe: "Authority index for squads. Defaults to 1",
     default: 1,
-  }
+  },
 });
 
 const SECS_PER_DAY = 86400;
@@ -76,7 +77,6 @@ async function run() {
     return;
   }
 
-  const councilKey = new PublicKey(argv.councilKey);
   const provider = anchor.getProvider() as anchor.AnchorProvider;
   const hsdProgram = await initDao(provider);
   const hvsrProgram = await initVsr(provider);
