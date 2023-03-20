@@ -38,6 +38,9 @@ const yarg = yargs(hideBin(process.argv)).options({
     describe:
       "Address of the squads multisig to be authority. If not provided, your wallet will be the authority",
   },
+  newAuthority: {
+    type: "string",
+  },
   authorityIndex: {
     type: "number",
     describe: "Authority index for squads. Defaults to 1",
@@ -58,20 +61,27 @@ async function run() {
   const instructions = []
   const circuitBreaker = await circuitBreakerProgram.account.mintWindowedCircuitBreakerV0.fetch(circuitBreakerKey)
   instructions.push(
-    await circuitBreakerProgram.methods.updateMintWindowedBreakerV0({
-      newAuthority: circuitBreaker.authority,
-      config: {
-        windowSizeSeconds: argv.windowSizeSeconds ? new BN(argv.windowSizeSeconds) : circuitBreaker.config.windowSizeSeconds,
-        thresholdType: circuitBreaker.config.thresholdType,
-        threshold: argv.threshold ? new BN(argv.threshold) : circuitBreaker.config.threshold,
-      }
-    })
-    .accounts({
-      circuitBreaker: circuitBreakerKey,
-      authority: circuitBreaker.authority,
-    })
-    .instruction()
-  )
+    await circuitBreakerProgram.methods
+      .updateMintWindowedBreakerV0({
+        newAuthority: argv.newAuthority
+          ? new PublicKey(argv.newAuthority)
+          : circuitBreaker.authority,
+        config: {
+          windowSizeSeconds: argv.windowSizeSeconds
+            ? new BN(argv.windowSizeSeconds)
+            : circuitBreaker.config.windowSizeSeconds,
+          thresholdType: circuitBreaker.config.thresholdType,
+          threshold: argv.threshold
+            ? new BN(argv.threshold)
+            : circuitBreaker.config.threshold,
+        },
+      })
+      .accounts({
+        circuitBreaker: circuitBreakerKey,
+        authority: circuitBreaker.authority,
+      })
+      .instruction()
+  );
 
   const squads = Squads.endpoint(
     process.env.ANCHOR_PROVIDER_URL,
