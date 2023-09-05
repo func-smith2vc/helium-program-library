@@ -36,8 +36,8 @@ dependencies = [
  "datafusion",
  "deltalake",
  "futures",
- "helium-entity-manager 0.1.4",
- "helium-sub-daos 0.0.15",
+ "helium-entity-manager",
+ "helium-sub-daos",
  "hpl-utils",
  "lazy_static",
  "reqwest",
@@ -47,6 +47,8 @@ dependencies = [
  "sha2 0.10.7",
  "solana-client",
  "solana-sdk",
+ "spl-associated-token-account",
+ "spl-token",
  "tokio",
  "warp",
 ]
@@ -805,7 +807,7 @@ checksum = "a564d521dd56509c4c47480d00b80ee55f7e385ae48db5744c67ad50c92d2ebf"
 dependencies = [
  "proc-macro2 1.0.64",
  "quote 1.0.29",
- "syn 2.0.25",
+ "syn 2.0.29",
 ]
 
 [[package]]
@@ -1399,7 +1401,7 @@ checksum = "fdde5c9cd29ebd706ce1b35600920a33550e402fc998a2e53ad3b42c3c47a192"
 dependencies = [
  "proc-macro2 1.0.64",
  "quote 1.0.29",
- "syn 2.0.25",
+ "syn 2.0.29",
 ]
 
 [[package]]
@@ -1530,21 +1532,11 @@ dependencies = [
 [[package]]
 name = "circuit-breaker"
 version = "0.0.1"
-source = "git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle#3cb998e50f1e8524ba3babbd0e6e4799847dac06"
-dependencies = [
- "anchor-lang",
- "anchor-spl",
- "shared-utils 0.0.1 (git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle)",
-]
-
-[[package]]
-name = "circuit-breaker"
-version = "0.0.1"
 source = "git+https://github.com/helium/helium-program-library#300ab18c9edbbccf1d2c3a72595b89c1a785e0b2"
 dependencies = [
  "anchor-lang",
  "anchor-spl",
- "shared-utils 0.0.1 (git+https://github.com/helium/helium-program-library)",
+ "shared-utils",
 ]
 
 [[package]]
@@ -1610,7 +1602,7 @@ dependencies = [
  "heck 0.4.1",
  "proc-macro2 1.0.64",
  "quote 1.0.29",
- "syn 2.0.25",
+ "syn 2.0.29",
 ]
 
 [[package]]
@@ -1985,26 +1977,13 @@ dependencies = [
 [[package]]
 name = "data-credits"
 version = "0.1.2"
-source = "git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle#3cb998e50f1e8524ba3babbd0e6e4799847dac06"
-dependencies = [
- "anchor-lang",
- "anchor-spl",
- "circuit-breaker 0.0.1 (git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle)",
- "helium-sub-daos 0.0.12",
- "lazy-transactions 0.0.1 (git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle)",
- "pyth-sdk-solana",
-]
-
-[[package]]
-name = "data-credits"
-version = "0.1.2"
 source = "git+https://github.com/helium/helium-program-library#300ab18c9edbbccf1d2c3a72595b89c1a785e0b2"
 dependencies = [
  "anchor-lang",
  "anchor-spl",
- "circuit-breaker 0.0.1 (git+https://github.com/helium/helium-program-library)",
- "helium-sub-daos 0.0.15",
- "lazy-transactions 0.0.1 (git+https://github.com/helium/helium-program-library)",
+ "circuit-breaker",
+ "helium-sub-daos",
+ "lazy-transactions",
  "pyth-sdk-solana",
 ]
 
@@ -2364,7 +2343,7 @@ checksum = "487585f4d0c6655fe74905e2504d8ad6908e4db67f744eb140876906c2f3175d"
 dependencies = [
  "proc-macro2 1.0.64",
  "quote 1.0.29",
- "syn 2.0.25",
+ "syn 2.0.29",
 ]
 
 [[package]]
@@ -2515,7 +2494,7 @@ dependencies = [
  "once_cell",
  "proc-macro2 1.0.64",
  "quote 1.0.29",
- "syn 2.0.25",
+ "syn 2.0.29",
 ]
 
 [[package]]
@@ -2691,7 +2670,7 @@ checksum = "89ca545a94061b6365f2c7355b4b32bd20df3ff95f02da9329b34ccc3bd6ee72"
 dependencies = [
  "proc-macro2 1.0.64",
  "quote 1.0.29",
- "syn 2.0.25",
+ "syn 2.0.29",
 ]
 
 [[package]]
@@ -2897,25 +2876,6 @@ checksum = "95505c38b4572b2d910cecb0281560f54b440a19336cbbcb27bf6ce6adc6f5a8"
 
 [[package]]
 name = "helium-entity-manager"
-version = "0.0.8"
-source = "git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle#3cb998e50f1e8524ba3babbd0e6e4799847dac06"
-dependencies = [
- "anchor-lang",
- "anchor-spl",
- "angry-purple-tiger",
- "bs58 0.3.1",
- "bytemuck",
- "data-credits 0.1.2 (git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle)",
- "helium-sub-daos 0.0.12",
- "lazy-transactions 0.0.1 (git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle)",
- "mpl-bubblegum",
- "mpl-token-metadata",
- "shared-utils 0.0.1 (git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle)",
- "spl-account-compression 0.1.5",
-]
-
-[[package]]
-name = "helium-entity-manager"
 version = "0.1.4"
 source = "git+https://github.com/helium/helium-program-library#300ab18c9edbbccf1d2c3a72595b89c1a785e0b2"
 dependencies = [
@@ -2926,29 +2886,11 @@ dependencies = [
  "bs58 0.3.1",
  "bubblegum-cpi",
  "bytemuck",
- "data-credits 0.1.2 (git+https://github.com/helium/helium-program-library)",
- "helium-sub-daos 0.0.15",
- "lazy-transactions 0.0.1 (git+https://github.com/helium/helium-program-library)",
+ "data-credits",
+ "helium-sub-daos",
+ "lazy-transactions",
  "mpl-token-metadata",
- "shared-utils 0.0.1 (git+https://github.com/helium/helium-program-library)",
-]
-
-[[package]]
-name = "helium-sub-daos"
-version = "0.0.12"
-source = "git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle#3cb998e50f1e8524ba3babbd0e6e4799847dac06"
-dependencies = [
- "anchor-lang",
- "anchor-spl",
- "circuit-breaker 0.0.1 (git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle)",
- "clockwork-sdk",
- "mpl-token-metadata",
- "shared-utils 0.0.1 (git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle)",
- "spl-governance-tools",
- "switchboard-v2",
- "time 0.3.23",
- "treasury-management 0.0.1 (git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle)",
- "voter-stake-registry 0.0.6",
+ "shared-utils",
 ]
 
 [[package]]
@@ -2958,15 +2900,15 @@ source = "git+https://github.com/helium/helium-program-library#300ab18c9edbbccf1
 dependencies = [
  "anchor-lang",
  "anchor-spl",
- "circuit-breaker 0.0.1 (git+https://github.com/helium/helium-program-library)",
+ "circuit-breaker",
  "clockwork-sdk",
  "mpl-token-metadata",
- "shared-utils 0.0.1 (git+https://github.com/helium/helium-program-library)",
+ "shared-utils",
  "spl-governance-tools",
  "switchboard-v2",
  "time 0.3.23",
- "treasury-management 0.0.1 (git+https://github.com/helium/helium-program-library)",
- "voter-stake-registry 0.0.7",
+ "treasury-management",
+ "voter-stake-registry",
 ]
 
 [[package]]
@@ -3042,19 +2984,13 @@ dependencies = [
 [[package]]
 name = "hpl-utils"
 version = "0.1.0"
-source = "git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle#3cb998e50f1e8524ba3babbd0e6e4799847dac06"
 dependencies = [
  "anyhow",
  "bincode",
- "bs58 0.3.1",
- "circuit-breaker 0.0.1 (git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle)",
+ "bs58 0.4.0",
  "clap 4.3.11",
- "data-credits 0.1.2 (git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle)",
  "futures",
- "helium-entity-manager 0.0.8",
- "helium-sub-daos 0.0.12",
- "indicatif 0.17.5",
- "lazy-distributor",
+ "indicatif 0.17.6",
  "lazy_static",
  "reqwest",
  "serde",
@@ -3062,6 +2998,8 @@ dependencies = [
  "sha2 0.10.7",
  "solana-client",
  "solana-sdk",
+ "spl-associated-token-account",
+ "thiserror",
  "warp",
 ]
 
@@ -3277,9 +3215,9 @@ dependencies = [
 
 [[package]]
 name = "indicatif"
-version = "0.17.5"
+version = "0.17.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8ff8cc23a7393a397ed1d7f56e6365cba772aba9f9912ab968b03043c395d057"
+checksum = "0b297dc40733f23a0e52728a58fa9489a5b7638a324932de16b41adc3ef80730"
 dependencies = [
  "console",
  "instant",
@@ -3398,31 +3336,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "lazy-distributor"
-version = "0.0.1"
-source = "git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle#3cb998e50f1e8524ba3babbd0e6e4799847dac06"
-dependencies = [
- "anchor-lang",
- "anchor-spl",
- "circuit-breaker 0.0.1 (git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle)",
- "mpl-bubblegum",
- "mpl-token-metadata",
- "shared-utils 0.0.1 (git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle)",
- "spl-account-compression 0.1.5",
-]
-
-[[package]]
-name = "lazy-transactions"
-version = "0.0.1"
-source = "git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle#3cb998e50f1e8524ba3babbd0e6e4799847dac06"
-dependencies = [
- "anchor-lang",
- "anchor-spl",
- "bytemuck",
- "spl-concurrent-merkle-tree 0.1.3",
-]
-
-[[package]]
 name = "lazy-transactions"
 version = "0.0.1"
 source = "git+https://github.com/helium/helium-program-library#300ab18c9edbbccf1d2c3a72595b89c1a785e0b2"
@@ -3430,7 +3343,7 @@ dependencies = [
  "anchor-lang",
  "anchor-spl",
  "bytemuck",
- "spl-concurrent-merkle-tree 0.1.3",
+ "spl-concurrent-merkle-tree",
 ]
 
 [[package]]
@@ -3775,21 +3688,6 @@ dependencies = [
  "libc",
  "wasi 0.11.0+wasi-snapshot-preview1",
  "windows-sys 0.48.0",
-]
-
-[[package]]
-name = "mpl-bubblegum"
-version = "0.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "60a589ceb05c6277253960665ee3658da89f055629c428beb64c55ad24a41b13"
-dependencies = [
- "anchor-lang",
- "bytemuck",
- "mpl-token-metadata",
- "solana-program",
- "spl-account-compression 0.1.10",
- "spl-associated-token-account",
- "spl-token",
 ]
 
 [[package]]
@@ -4166,7 +4064,7 @@ checksum = "a948666b637a0f465e8564c73e89d4dde00d72d4d473cc972f390fc3dcee7d9c"
 dependencies = [
  "proc-macro2 1.0.64",
  "quote 1.0.29",
- "syn 2.0.25",
+ "syn 2.0.29",
 ]
 
 [[package]]
@@ -4397,7 +4295,7 @@ checksum = "ec2e072ecce94ec471b13398d5402c188e76ac03cf74dd1a975161b23a3f6d9c"
 dependencies = [
  "proc-macro2 1.0.64",
  "quote 1.0.29",
- "syn 2.0.25",
+ "syn 2.0.29",
 ]
 
 [[package]]
@@ -5375,9 +5273,9 @@ checksum = "63134939175b3131fe4d2c131b103fd42f25ccca89423d43b5e4f267920ccf03"
 
 [[package]]
 name = "serde"
-version = "1.0.170"
+version = "1.0.188"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a56657f512baabca8f840542f9ca8152aecf182c473c26e46e58d6aab4f6e439"
+checksum = "cf9e0fcba69a370eed61bcf2b728575f726b50b55cba78064753d708ddc7549e"
 dependencies = [
  "serde_derive",
 ]
@@ -5393,13 +5291,13 @@ dependencies = [
 
 [[package]]
 name = "serde_derive"
-version = "1.0.170"
+version = "1.0.188"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "77d477848e6b23adba0db397777d5aad864555bc17fd9c89abb3b8009788b7b8"
+checksum = "4eca7ac642d82aa35b60049a6eccb4be6be75e599bd2e9adb5f875a737654af2"
 dependencies = [
  "proc-macro2 1.0.64",
  "quote 1.0.29",
- "syn 2.0.25",
+ "syn 2.0.29",
 ]
 
 [[package]]
@@ -5548,19 +5446,6 @@ dependencies = [
  "quote 1.0.29",
  "serde",
  "syn 1.0.109",
-]
-
-[[package]]
-name = "shared-utils"
-version = "0.0.1"
-source = "git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle#3cb998e50f1e8524ba3babbd0e6e4799847dac06"
-dependencies = [
- "anchor-lang",
- "anchor-spl",
- "mpl-bubblegum",
- "mpl-token-metadata",
- "spl-account-compression 0.1.5",
- "uint",
 ]
 
 [[package]]
@@ -6303,29 +6188,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-account-compression"
-version = "0.1.5"
-source = "git+https://github.com/ChewingGlass/solana-program-library?branch=feature/anchor-26#e6db7bcf6da7b41c3ab250a0c8489ea50d511a90"
-dependencies = [
- "anchor-lang",
- "bytemuck",
- "spl-concurrent-merkle-tree 0.1.2",
- "spl-noop 0.1.3 (git+https://github.com/ChewingGlass/solana-program-library?branch=feature/anchor-26)",
-]
-
-[[package]]
-name = "spl-account-compression"
-version = "0.1.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f7a5417eae3c924553b872de5f1bca5945334a235f8d94841bd44c6dd7c6358c"
-dependencies = [
- "anchor-lang",
- "bytemuck",
- "spl-concurrent-merkle-tree 0.1.3",
- "spl-noop 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)",
-]
-
-[[package]]
 name = "spl-associated-token-account"
 version = "1.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6338,16 +6200,6 @@ dependencies = [
  "solana-program",
  "spl-token",
  "spl-token-2022",
- "thiserror",
-]
-
-[[package]]
-name = "spl-concurrent-merkle-tree"
-version = "0.1.2"
-source = "git+https://github.com/ChewingGlass/solana-program-library?branch=feature/anchor-26#e6db7bcf6da7b41c3ab250a0c8489ea50d511a90"
-dependencies = [
- "bytemuck",
- "solana-program",
  "thiserror",
 ]
 
@@ -6416,23 +6268,6 @@ name = "spl-memo"
 version = "3.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bd0dc6f70db6bacea7ff25870b016a65ba1d1b6013536f08e4fd79a8f9005325"
-dependencies = [
- "solana-program",
-]
-
-[[package]]
-name = "spl-noop"
-version = "0.1.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "558536c75b5aed018113bfca39cddb414cd7ca77da7658d668e751d977830cda"
-dependencies = [
- "solana-program",
-]
-
-[[package]]
-name = "spl-noop"
-version = "0.1.3"
-source = "git+https://github.com/ChewingGlass/solana-program-library?branch=feature/anchor-26#e6db7bcf6da7b41c3ab250a0c8489ea50d511a90"
 dependencies = [
  "solana-program",
 ]
@@ -6591,9 +6426,9 @@ dependencies = [
 
 [[package]]
 name = "syn"
-version = "2.0.25"
+version = "2.0.29"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "15e3fc8c0c74267e2df136e5e5fb656a464158aa57624053375eb9c8c6e25ae2"
+checksum = "c324c494eba9d92503e6f1ef2e6df781e78f6a7705a0202d9801b198807d518a"
 dependencies = [
  "proc-macro2 1.0.64",
  "quote 1.0.29",
@@ -6667,7 +6502,7 @@ checksum = "463fe12d7993d3b327787537ce8dd4dfa058de32fc2b195ef3cde03dc4771e8f"
 dependencies = [
  "proc-macro2 1.0.64",
  "quote 1.0.29",
- "syn 2.0.25",
+ "syn 2.0.29",
 ]
 
 [[package]]
@@ -6790,7 +6625,7 @@ checksum = "630bdcf245f78637c13ec01ffae6187cca34625e8c63150d424b59e55af2675e"
 dependencies = [
  "proc-macro2 1.0.64",
  "quote 1.0.29",
- "syn 2.0.25",
+ "syn 2.0.29",
 ]
 
 [[package]]
@@ -6963,7 +6798,7 @@ checksum = "5f4f31f56159e98206da9efd823404b79b6ef3143b4a7ab76e67b1751b25a4ab"
 dependencies = [
  "proc-macro2 1.0.64",
  "quote 1.0.29",
- "syn 2.0.25",
+ "syn 2.0.29",
 ]
 
 [[package]]
@@ -6978,23 +6813,12 @@ dependencies = [
 [[package]]
 name = "treasury-management"
 version = "0.0.1"
-source = "git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle#3cb998e50f1e8524ba3babbd0e6e4799847dac06"
-dependencies = [
- "anchor-lang",
- "anchor-spl",
- "circuit-breaker 0.0.1 (git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle)",
- "shared-utils 0.0.1 (git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle)",
-]
-
-[[package]]
-name = "treasury-management"
-version = "0.0.1"
 source = "git+https://github.com/helium/helium-program-library#300ab18c9edbbccf1d2c3a72595b89c1a785e0b2"
 dependencies = [
  "anchor-lang",
  "anchor-spl",
- "circuit-breaker 0.0.1 (git+https://github.com/helium/helium-program-library)",
- "shared-utils 0.0.1 (git+https://github.com/helium/helium-program-library)",
+ "circuit-breaker",
+ "shared-utils",
 ]
 
 [[package]]
@@ -7217,24 +7041,6 @@ checksum = "49874b5167b65d7193b8aba1567f5c7d93d001cafc34600cee003eda787e483f"
 
 [[package]]
 name = "voter-stake-registry"
-version = "0.0.6"
-source = "git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle#3cb998e50f1e8524ba3babbd0e6e4799847dac06"
-dependencies = [
- "anchor-lang",
- "anchor-spl",
- "bytemuck",
- "itertools",
- "mpl-token-metadata",
- "shared-utils 0.0.1 (git+https://github.com/helium/helium-program-library?branch=feature/active-hotspot-oracle)",
- "solana-program",
- "spl-governance",
- "spl-governance-addin-api",
- "spl-governance-tools",
- "static_assertions",
-]
-
-[[package]]
-name = "voter-stake-registry"
 version = "0.0.7"
 source = "git+https://github.com/helium/helium-program-library#300ab18c9edbbccf1d2c3a72595b89c1a785e0b2"
 dependencies = [
@@ -7244,7 +7050,7 @@ dependencies = [
  "itertools",
  "mpl-token-metadata",
  "proposal",
- "shared-utils 0.0.1 (git+https://github.com/helium/helium-program-library)",
+ "shared-utils",
  "solana-program",
  "spl-governance",
  "spl-governance-addin-api",
@@ -7347,7 +7153,7 @@ dependencies = [
  "once_cell",
  "proc-macro2 1.0.64",
  "quote 1.0.29",
- "syn 2.0.25",
+ "syn 2.0.29",
  "wasm-bindgen-shared",
 ]
 
@@ -7381,7 +7187,7 @@ checksum = "54681b18a46765f095758388f2d0cf16eb8d4169b639ab575a8f5693af210c7b"
 dependencies = [
  "proc-macro2 1.0.64",
  "quote 1.0.29",
- "syn 2.0.25",
+ "syn 2.0.29",
  "wasm-bindgen-backend",
  "wasm-bindgen-shared",
 ]
@@ -7714,7 +7520,7 @@ checksum = "ce36e65b0d2999d2aafac989fb249189a141aee1f53c612c1f37d72631959f69"
 dependencies = [
  "proc-macro2 1.0.64",
  "quote 1.0.29",
- "syn 2.0.25",
+ "syn 2.0.29",
 ]
 
 [[package]]
