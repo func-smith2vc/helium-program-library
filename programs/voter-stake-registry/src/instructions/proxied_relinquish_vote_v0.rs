@@ -1,13 +1,13 @@
 use crate::{error::VsrError, RelinquishVoteArgsV1};
 use anchor_lang::prelude::*;
 use anchor_spl::token::Mint;
-use nft_delegation::DelegationV0;
+use nft_proxy::ProxyV0;
 use proposal::{ProposalConfigV0, ProposalV0};
 
 use crate::{registrar_seeds, state::*};
 
 #[derive(Accounts)]
-pub struct DelegatedRelinquishVoteV0<'info> {
+pub struct ProxiedRelinquishVoteV0<'info> {
   /// CHECK: has one on the marker gets this
   #[account(mut)]
   pub rent_refund: AccountInfo<'info>,
@@ -24,12 +24,12 @@ pub struct DelegatedRelinquishVoteV0<'info> {
   pub owner: Signer<'info>,
   #[account(
     has_one = owner,
-    constraint = delegation.delegation_config == registrar.delegation_config,
-    constraint = delegation.expiration_time > Clock::get().unwrap().unix_timestamp,
+    constraint = proxy.proxy_config == registrar.proxy_config,
+    constraint = proxy.expiration_time > Clock::get().unwrap().unix_timestamp,
     // only the current or earlier delegates can change vote.
-    constraint = delegation.index <= marker.delegation_index
+    constraint = proxy.index <= marker.proxy_index
   )]
-  pub delegation: Box<Account<'info, DelegationV0>>,
+  pub proxy: Box<Account<'info, ProxyV0>>,
   #[account(
     mut,
     has_one = mint,
@@ -62,9 +62,9 @@ pub struct DelegatedRelinquishVoteV0<'info> {
   pub system_program: Program<'info, System>,
 }
 
-pub fn handler(ctx: Context<DelegatedRelinquishVoteV0>, args: RelinquishVoteArgsV1) -> Result<()> {
+pub fn handler(ctx: Context<ProxiedRelinquishVoteV0>, args: RelinquishVoteArgsV1) -> Result<()> {
   let marker = &mut ctx.accounts.marker;
-  marker.delegation_index = ctx.accounts.delegation.index;
+  marker.proxy_index = ctx.accounts.proxy.index;
   marker.proposal = ctx.accounts.proposal.key();
   marker.voter = ctx.accounts.owner.key();
   ctx.accounts.position.num_active_votes -= 1;

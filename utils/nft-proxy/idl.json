@@ -1,9 +1,9 @@
 {
   "version": "0.0.1",
-  "name": "nft_delegation",
+  "name": "nft_proxy",
   "instructions": [
     {
-      "name": "initializeDelegationConfigV0",
+      "name": "initializeProxyConfigV0",
       "accounts": [
         {
           "name": "payer",
@@ -16,7 +16,7 @@
           "isSigner": false
         },
         {
-          "name": "delegationConfig",
+          "name": "proxyConfig",
           "isMut": true,
           "isSigner": false,
           "pda": {
@@ -24,12 +24,12 @@
               {
                 "kind": "const",
                 "type": "string",
-                "value": "delegation_config"
+                "value": "proxy_config"
               },
               {
                 "kind": "arg",
                 "type": {
-                  "defined": "InitializeDelegationConfigArgsV0"
+                  "defined": "InitializeProxyConfigArgsV0"
                 },
                 "path": "args.name"
               }
@@ -46,13 +46,13 @@
         {
           "name": "args",
           "type": {
-            "defined": "InitializeDelegationConfigArgsV0"
+            "defined": "InitializeProxyConfigArgsV0"
           }
         }
       ]
     },
     {
-      "name": "delegateV0",
+      "name": "assignProxyV0",
       "accounts": [
         {
           "name": "payer",
@@ -60,14 +60,22 @@
           "isSigner": true
         },
         {
-          "name": "mint",
+          "name": "asset",
           "isMut": false,
           "isSigner": false
         },
         {
-          "name": "owner",
+          "name": "approver",
           "isMut": false,
           "isSigner": true
+        },
+        {
+          "name": "owner",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "or in the case of a primary proxy (first in the line), Pubkey::default"
+          ]
         },
         {
           "name": "tokenAccount",
@@ -75,12 +83,12 @@
           "isSigner": false
         },
         {
-          "name": "delegationConfig",
+          "name": "proxyConfig",
           "isMut": false,
           "isSigner": false
         },
         {
-          "name": "currentDelegation",
+          "name": "currentProxy",
           "isMut": true,
           "isSigner": false,
           "pda": {
@@ -88,19 +96,19 @@
               {
                 "kind": "const",
                 "type": "string",
-                "value": "delegation"
+                "value": "proxy"
               },
               {
                 "kind": "account",
                 "type": "publicKey",
-                "account": "DelegationConfigV0",
-                "path": "delegation_config"
+                "account": "ProxyConfigV0",
+                "path": "proxy_config"
               },
               {
                 "kind": "account",
                 "type": "publicKey",
                 "account": "Mint",
-                "path": "mint"
+                "path": "asset"
               },
               {
                 "kind": "account",
@@ -116,7 +124,7 @@
           "isSigner": false
         },
         {
-          "name": "nextDelegation",
+          "name": "nextProxy",
           "isMut": true,
           "isSigner": false,
           "pda": {
@@ -124,19 +132,19 @@
               {
                 "kind": "const",
                 "type": "string",
-                "value": "delegation"
+                "value": "proxy"
               },
               {
                 "kind": "account",
                 "type": "publicKey",
-                "account": "DelegationConfigV0",
-                "path": "delegation_config"
+                "account": "ProxyConfigV0",
+                "path": "proxy_config"
               },
               {
                 "kind": "account",
                 "type": "publicKey",
                 "account": "Mint",
-                "path": "mint"
+                "path": "asset"
               },
               {
                 "kind": "account",
@@ -156,13 +164,13 @@
         {
           "name": "args",
           "type": {
-            "defined": "DelegateArgsV0"
+            "defined": "AssignProxyArgsV0"
           }
         }
       ]
     },
     {
-      "name": "undelegateV0",
+      "name": "unassignProxyV0",
       "accounts": [
         {
           "name": "rentRefund",
@@ -170,23 +178,41 @@
           "isSigner": false
         },
         {
-          "name": "owner",
+          "name": "asset",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "approver",
           "isMut": false,
           "isSigner": true
         },
         {
-          "name": "currentDelegation",
+          "name": "owner",
           "isMut": false,
           "isSigner": false,
-          "relations": ["owner"]
+          "docs": [
+            "or in the case of a primary proxy (first in the line), Pubkey::default"
+          ]
         },
         {
-          "name": "prevDelegation",
+          "name": "tokenAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "currentProxy",
+          "isMut": false,
+          "isSigner": false,
+          "relations": ["owner", "asset"]
+        },
+        {
+          "name": "prevProxy",
           "isMut": true,
           "isSigner": false
         },
         {
-          "name": "delegation",
+          "name": "proxy",
           "isMut": true,
           "isSigner": false,
           "relations": ["rent_refund"]
@@ -202,7 +228,7 @@
   ],
   "accounts": [
     {
-      "name": "DelegationConfigV0",
+      "name": "ProxyConfigV0",
       "type": {
         "kind": "struct",
         "fields": [
@@ -215,7 +241,7 @@
             "type": "string"
           },
           {
-            "name": "maxDelegationTime",
+            "name": "maxProxyTime",
             "type": "i64"
           },
           {
@@ -228,7 +254,7 @@
       }
     },
     {
-      "name": "DelegationV0",
+      "name": "ProxyV0",
       "type": {
         "kind": "struct",
         "fields": [
@@ -237,7 +263,7 @@
             "type": "publicKey"
           },
           {
-            "name": "delegationConfig",
+            "name": "proxyConfig",
             "type": "publicKey"
           },
           {
@@ -270,7 +296,7 @@
   ],
   "types": [
     {
-      "name": "DelegateArgsV0",
+      "name": "AssignProxyArgsV0",
       "type": {
         "kind": "struct",
         "fields": [
@@ -282,7 +308,7 @@
       }
     },
     {
-      "name": "InitializeDelegationConfigArgsV0",
+      "name": "InitializeProxyConfigArgsV0",
       "type": {
         "kind": "struct",
         "fields": [
@@ -291,7 +317,7 @@
             "type": "string"
           },
           {
-            "name": "maxDelegationTime",
+            "name": "maxProxyTime",
             "type": "i64"
           },
           {
@@ -308,7 +334,7 @@
     {
       "code": 6000,
       "name": "ExpirationExceedsMax",
-      "msg": "The specified expiration time exceeds the maximum allowed for this delegation configuration"
+      "msg": "The specified expiration time exceeds the maximum allowed for this proxy configuration"
     },
     {
       "code": 6001,
@@ -322,11 +348,8 @@
     },
     {
       "code": 6003,
-      "name": "ExpirationExceedsPreceedingDelegation",
+      "name": "ExpirationExceedsPreceedingProxy",
       "msg": "The specified expiration time exceeds the expiration of the existing delegatio"
     }
-  ],
-  "metadata": {
-    "address": "nde169MVKXLYbtDbrTF8wiJc8KYJRvLXKAzHApZ5vvD"
-  }
+  ]
 }

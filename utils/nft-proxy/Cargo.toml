@@ -1,12 +1,12 @@
 [package]
-name = "nft-delegation"
+name = "nft-proxy"
 version = "0.0.2"
-description = "Nft delegation cpi wrapper"
+description = "Nft proxy cpi wrapper"
 edition = "2021"
 
 [lib]
 crate-type = ["cdylib", "lib"]
-name = "nft_delegation"
+name = "nft_proxy"
 
 [features]
 default = ["cpi"]

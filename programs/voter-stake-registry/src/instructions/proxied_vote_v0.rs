@@ -1,13 +1,13 @@
 use crate::{error::VsrError, VoteArgsV0};
 use anchor_lang::prelude::*;
 use anchor_spl::token::Mint;
-use nft_delegation::DelegationV0;
+use nft_proxy::ProxyV0;
 
 use crate::{registrar_seeds, state::*};
 use proposal::{ProposalConfigV0, ProposalV0};
 
 #[derive(Accounts)]
-pub struct DelegatedVoteV0<'info> {
+pub struct ProxiedVoteV0<'info> {
   #[account(mut)]
   pub payer: Signer<'info>,
   #[account(
@@ -29,12 +29,12 @@ pub struct DelegatedVoteV0<'info> {
   pub mint: Box<Account<'info, Mint>>,
   #[account(
     has_one = owner,
-    constraint = delegation.delegation_config == registrar.delegation_config,
-    constraint = delegation.expiration_time > Clock::get().unwrap().unix_timestamp,
-    // only the current or earlier delegates can change vote. Or if proposal not set, this was an `init` for the marker
-    constraint = delegation.index <= marker.delegation_index || marker.proposal == Pubkey::default()
+    constraint = proxy.proxy_config == registrar.proxy_config,
+    constraint = proxy.expiration_time > Clock::get().unwrap().unix_timestamp,
+    // only the current or earlier proxies can change vote. Or if proposal not set, this was an `init` for the marker
+    constraint = proxy.index <= marker.proxy_index || marker.proposal == Pubkey::default()
   )]
-  pub delegation: Box<Account<'info, DelegationV0>>,
+  pub proxy: Box<Account<'info, ProxyV0>>,
   #[account(
     mut,
     has_one = proposal_config,
@@ -60,7 +60,7 @@ pub struct DelegatedVoteV0<'info> {
   pub system_program: Program<'info, System>,
 }
 
-pub fn handler(ctx: Context<DelegatedVoteV0>, args: VoteArgsV0) -> Result<()> {
+pub fn handler(ctx: Context<ProxiedVoteV0>, args: VoteArgsV0) -> Result<()> {
   let marker = &mut ctx.accounts.marker;
   if marker.rent_refund == Pubkey::default() {
     marker.rent_refund = ctx.accounts.payer.key();
@@ -70,7 +70,7 @@ pub fn handler(ctx: Context<DelegatedVoteV0>, args: VoteArgsV0) -> Result<()> {
   marker.voter = ctx.accounts.owner.key();
   marker.mint = ctx.accounts.mint.key();
   marker.registrar = ctx.accounts.registrar.key();
-  marker.delegation_index = ctx.accounts.delegation.index;
+  marker.proxy_index = ctx.accounts.proxy.index;
 
   // Don't allow voting for the same choice twice.
   require!(
